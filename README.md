@@ -30,6 +30,29 @@ as <a href="https://github.com/tmpvar/jsdom">jsdom</a>, <a href="https://angular
   <a href="https://github.com/inikulin/parse5/tree/master/docs/list-of-packages.md">List of parse5 toolset packages</a>
 </p>
 
+## Streaming order preview
+
+`scripts/order-preview.mjs` imports a large HTML order table without building a
+DOM. It feeds byte chunks to one persistent parse5 tokenizer, so a tag, a UTF-8
+sequence or an HTML character reference split across chunks is completed by
+the tokenizer instead of being emitted as truncated text.
+
+```bash
+npm run order-preview -- orders.html --out orders.jsonl
+npm run order-preview -- orders.html --out orders.jsonl --db orders.sqlite
+```
+
+Each output line is `{"i":1,"orderNo":"...","note":"..."}`. Rows are written as
+they complete; the importer keeps only the current row, so peak memory stays
+flat for files with hundreds of thousands of rows. The order and note columns
+are detected from the table header and can be forced with `--order-col` and
+`--note-col`.
+
+`npm run verify:order` generates a deterministic 249341-row, ~31.6MiB
+adversarial fixture and checks row count, row order, decoded notes, chunk-size
+independence, peak RSS and processing time against the whole-file parse5
+reference. See `task-verify/README.md`.
+
 <p align="center">
   <a href="https://astexplorer.net/#/1CHlCXc4n4">Online playground</a>
 </p>

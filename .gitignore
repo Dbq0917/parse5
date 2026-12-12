@@ -7,3 +7,4 @@ packages/*/dist/
 test/dist/
 *.tsbuildinfo
 coverage/
+task-verify/acceptance-result.json

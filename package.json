@@ -32,6 +32,8 @@
         "generate-feedback-tests": "node --loader ts-node/esm scripts/generate-parser-feedback-test/index.ts test/data/html5lib-tests/tree-construction/*.dat",
         "bench-perf": "npm run build && node bench/perf/index.js",
         "bench-memory-sax": "npm run build && node bench/memory/sax-parser.js",
+        "order-preview": "node scripts/order-preview.mjs",
+        "verify:order": "bash task-verify/run-checks.sh",
         "preversion": "npm test",
         "pre-commit": "nano-staged",
         "version-packages": "changeset version && npm install --package-lock-only",
